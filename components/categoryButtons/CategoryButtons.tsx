@@ -2,25 +2,20 @@
 import { useState } from "react";
 import FilteredSections from "../filteredSections/FilteredSections";
 import { useSearchParams, useRouter } from "next/navigation";
+import { categoryButtons } from "@/data/button";
 
 const CategoryButtons = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const activeCategory = searchParams.get("category") || "Hamısı";
+  const activeCategory = searchParams.get("category") || "hamısı";
 
-  const handleChangleCategory = (categoryName: string) => {
-    categoryName === "Hamısı"
+  const handleChangleCategory = (slug: string) => {
+    slug === "hamisi"
       ? router.push("/")
-      : router.push(`/?category=${categoryName}`);
+      : router.push(`/?category=${slug}`);
   };
-  const categoryButtons = [
-    { name: "Hamısı" },
-    { name: "Tarixi Yerlər" },
-    { name: "Təbiət Parkları" },
-    { name: "Restoranlar" },
-    { name: "Çay Evləri" },
-  ];
+  
 
   return (
     <div>
@@ -28,11 +23,11 @@ const CategoryButtons = () => {
         <div className="flex gap-[16px] pb-[4px]">
           {categoryButtons.map((button, index) => {
             // Kliklənən düymənin aktiv olub-olmadığını yoxlayırıq
-            const isActive = activeCategory === button.name;
+            const isActive = activeCategory === button.slug;
 
             return (
               <button
-                onClick={() => handleChangleCategory(button.name)}
+                onClick={() => handleChangleCategory(button.slug)}
                 key={index}
                 className={`px-[24px] py-[8px] rounded-full font-['Geist'] text-[14px] leading-[20px] letter-spacing-[0.01em] font-[500] whitespace-nowrap transition-colors duration-200 ${
                   isActive
